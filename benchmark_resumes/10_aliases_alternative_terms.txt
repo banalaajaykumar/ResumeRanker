@@ -1,0 +1,14 @@
+Ananya Rao
+Email: ananya.rao@example.com
+Phone: +1 (555) 110-1010
+
+Education:
+B.Tech in Information Technology (2018 - 2022)
+
+Technical Skills:
+Python, Amazon Web Services, Amazon S3, Lambda, API Gateway, Amazon DynamoDB, IAM, Amazon CloudWatch, SAM, ML, K8s, Postgres, React.js
+
+Experience:
+Cloud Application Developer (Jan 2022 - Jan 2026)
+- Built Python backends on Amazon Web Services with Lambda, API Gateway, Amazon S3, and Amazon DynamoDB.
+- Configured IAM permissions, Amazon CloudWatch logs, and SAM deployments.

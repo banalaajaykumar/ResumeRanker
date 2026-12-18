@@ -1,0 +1,6 @@
+Devon Brooks
+
+Experience:
+Principal AWS Serverless Engineer (Jan 2020 - Dec 2026)
+- Designed production Python backends using AWS, AWS Lambda, API Gateway, S3, and DynamoDB.
+- Enforced IAM least-privilege policies, CloudWatch alarms, and automated AWS SAM deployments.

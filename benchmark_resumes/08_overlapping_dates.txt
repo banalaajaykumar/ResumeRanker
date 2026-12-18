@@ -1,0 +1,14 @@
+Sophia Alvarez
+Email: sophia.alvarez@example.com
+Phone: +1 (555) 108-1008
+
+Education:
+M.S. in Cloud Computing (2019 - 2021)
+
+Experience:
+Part-Time Cloud Consultant (Jan 2023 - Jan 2025)
+- Configured IAM policies and DynamoDB tables for client workloads.
+Cloud Operations Engineer (Jan 2022 - Jan 2025)
+- Maintained Python scripts, AWS S3 pipelines, and AWS Lambda triggers.
+Support Automation Intern (Jan 2024 - Jan 2025)
+- Assisted with monitoring tasks.

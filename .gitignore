@@ -1,0 +1,36 @@
+# Python & AWS SAM
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.aws-sam/
+samconfig.toml
+
+# Node / React Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# OS / Editor
+.DS_Store
+.vscode/
+*.log
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Credentials and private keys
+*.pem
+*.key
+credentials
+.aws/
+
+# Additional local development exclusions
+backend/venv/
+**/venv/
+**/.venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/

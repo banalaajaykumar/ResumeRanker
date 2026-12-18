@@ -1,0 +1,11 @@
+Liam O'Connor
+Email: liam.oconnor@example.com
+Phone: +1 (555) 109-1009
+
+Education:
+B.E. in Computer Science (2017 - 2021)
+
+Experience:
+Cloud Backend Developer
+- Built Python microservices on AWS using AWS Lambda, API Gateway, S3, and DynamoDB.
+- Configured IAM roles for secure service-to-service access.

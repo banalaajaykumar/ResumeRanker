@@ -1,0 +1,272 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  AI-Based Resume Ranking and Candidate Filtering Platform.
+  Serverless AWS backend with API Gateway, Lambda (Python 3.12), S3 Pre-signed URLs,
+  DynamoDB, IAM least-privilege policies, and CloudWatch monitoring.
+
+Parameters:
+  JwtSecret:
+    Type: String
+    NoEcho: true
+    MinLength: 16
+    Description: Secret string (16+ characters) used to sign JWT authentication tokens.
+  AllowedOrigin:
+    Type: String
+    Default: "*"
+    Description: CORS origin allowed to call API Gateway and S3 (use * for lab testing).
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 30
+    MemorySize: 256
+    Environment:
+      Variables:
+        USERS_TABLE: !Ref UsersTable
+        RESUMES_TABLE: !Ref ResumesTable
+        RESUMES_BUCKET: !Ref ResumesBucket
+        JWT_SECRET: !Ref JwtSecret
+        ALLOWED_ORIGIN: !Ref AllowedOrigin
+        CLOUDWATCH_NAMESPACE: ResumeRankerPlatform
+
+Resources:
+  # ---------------------------------------------------------------------------
+  # Amazon S3 Bucket for private resume storage (accessed via Pre-signed URLs)
+  # ---------------------------------------------------------------------------
+  ResumesBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "${AWS::StackName}-resumes-${AWS::AccountId}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders:
+              - "*"
+            AllowedMethods:
+              - PUT
+              - GET
+              - HEAD
+            AllowedOrigins:
+              - !Ref AllowedOrigin
+            ExposedHeaders:
+              - ETag
+            MaxAge: 3000
+
+  # ---------------------------------------------------------------------------
+  # Amazon DynamoDB Tables (Pay-Per-Request for low student cost)
+  # ---------------------------------------------------------------------------
+  UsersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-users"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: email
+          AttributeType: S
+      KeySchema:
+        - AttributeName: email
+          KeyType: HASH
+
+  ResumesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-resumes"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: user_id
+          AttributeType: S
+        - AttributeName: resume_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: user_id
+          KeyType: HASH
+        - AttributeName: resume_id
+          KeyType: RANGE
+
+  # ---------------------------------------------------------------------------
+  # Amazon API Gateway (HTTP API)
+  # ---------------------------------------------------------------------------
+  ResumeApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref AllowedOrigin
+        AllowHeaders:
+          - Content-Type
+          - Authorization
+        AllowMethods:
+          - GET
+          - POST
+          - DELETE
+          - OPTIONS
+
+  # ---------------------------------------------------------------------------
+  # CloudWatch Log Groups (7-day retention to avoid ongoing storage costs)
+  # ---------------------------------------------------------------------------
+  AuthLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-auth"
+      RetentionInDays: 7
+
+  ResumeLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-resume"
+      RetentionInDays: 7
+
+  ChatLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-chat"
+      RetentionInDays: 7
+
+  # ---------------------------------------------------------------------------
+  # AWS Lambda Functions (Least-privilege IAM policies per function)
+  # ---------------------------------------------------------------------------
+  AuthFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: AuthLogGroup
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-auth"
+      CodeUri: backend/
+      Handler: app.auth_handler
+      Description: Handles recruiter registration (bcrypt), login (JWT), and health check.
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:PutItem
+              Resource: !GetAtt UsersTable.Arn
+      Events:
+        HealthCheck:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ResumeApi
+            Path: /health
+            Method: GET
+        Register:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ResumeApi
+            Path: /auth/register
+            Method: POST
+        Login:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ResumeApi
+            Path: /auth/login
+            Method: POST
+
+  ResumeFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: ResumeLogGroup
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-resume"
+      CodeUri: backend/
+      Handler: app.resume_handler
+      Description: Generates S3 pre-signed URLs, parses/ranks resumes, manages DynamoDB records, and logs CloudWatch metrics.
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action:
+                - s3:PutObject
+                - s3:GetObject
+                - s3:DeleteObject
+              Resource: !Sub "${ResumesBucket.Arn}/*"
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+                - dynamodb:GetItem
+                - dynamodb:Query
+                - dynamodb:DeleteItem
+              Resource: !GetAtt ResumesTable.Arn
+            - Effect: Allow
+              Action:
+                - cloudwatch:PutMetricData
+              Resource: "*"
+              Condition:
+                StringEquals:
+                  cloudwatch:namespace: ResumeRankerPlatform
+      Events:
+        UploadUrl:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ResumeApi
+            Path: /resumes/upload-url
+            Method: POST
+        AnalyzeResume:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ResumeApi
+            Path: /resumes/analyze
+            Method: POST
+        ListResumes:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ResumeApi
+            Path: /resumes
+            Method: GET
+        DeleteResume:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ResumeApi
+            Path: /resumes/{resumeId}
+            Method: DELETE
+
+  ChatFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: ChatLogGroup
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-chat"
+      CodeUri: backend/
+      Handler: app.chat_handler
+      Description: Recruiter chatbot assistant that answers questions over analyzed DynamoDB candidates.
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:Query
+              Resource: !GetAtt ResumesTable.Arn
+            - Effect: Allow
+              Action:
+                - cloudwatch:PutMetricData
+              Resource: "*"
+              Condition:
+                StringEquals:
+                  cloudwatch:namespace: ResumeRankerPlatform
+      Events:
+        Chat:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ResumeApi
+            Path: /chat
+            Method: POST
+
+Outputs:
+  ApiEndpoint:
+    Description: Base URL for API Gateway (paste into frontend/.env as VITE_API_BASE_URL)
+    Value: !Sub "https://${ResumeApi}.execute-api.${AWS::Region}.amazonaws.com"
+  ResumesBucketName:
+    Description: Private S3 bucket storing uploaded resumes
+    Value: !Ref ResumesBucket
+  UsersTableName:
+    Description: DynamoDB table storing registered recruiters
+    Value: !Ref UsersTable
+  ResumesTableName:
+    Description: DynamoDB table storing parsed candidate results and upload history
+    Value: !Ref ResumesTable

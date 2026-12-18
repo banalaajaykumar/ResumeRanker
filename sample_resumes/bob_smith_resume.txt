@@ -1,0 +1,15 @@
+Bob Smith
+Email: bob.smith@example.com
+Phone: +1 (555) 345-6789
+Education: B.Tech in Information Technology
+
+Summary:
+Backend Developer with 3 years of experience building REST APIs in Python and SQL.
+
+Technical Skills:
+Python, Flask, REST API, SQL, PostgreSQL, AWS, S3, DynamoDB, Git, Docker
+
+Experience:
+Backend Engineer (2022 - 2025)
+- Developed Python microservices and stored application records in Amazon DynamoDB and S3.
+- Collaborated with frontend teams using Git and Agile practices.

@@ -1,0 +1,16 @@
+Alice Johnson
+Email: alice.johnson@example.com
+Phone: +1 (555) 234-5678
+Education: B.S. in Computer Science, State University
+
+Summary:
+Cloud Software Engineer with 5 years of experience designing serverless backends on AWS.
+
+Technical Skills:
+Python, AWS, S3, Lambda, API Gateway, DynamoDB, IAM, CloudWatch, AWS SAM, React, Tailwind CSS, SQL, Git, Linux
+
+Experience:
+Senior Cloud Developer (2022 - Present)
+- Built event-driven pipelines using AWS Lambda, API Gateway, Amazon S3 pre-signed URLs, and DynamoDB.
+- Configured least-privilege IAM roles and CloudWatch metrics for production monitoring.
+- Deployed serverless stacks with AWS SAM.

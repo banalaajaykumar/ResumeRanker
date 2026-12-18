@@ -1,0 +1,14 @@
+Nadia Chen
+Email: nadia.chen@example.com
+Phone: +1 (555) 105-1005
+
+Education:
+B.Tech in Computer Science (2022 - 2026)
+
+Technical Skills:
+Python, AWS, S3, AWS Lambda, API Gateway, DynamoDB, IAM, CloudWatch, AWS SAM
+
+Projects:
+Serverless Resume Screening Capstone
+- Implemented Python AWS Lambda functions behind API Gateway with S3 pre-signed URLs.
+- Designed DynamoDB schemas, IAM least-privilege policies, CloudWatch metrics, and AWS SAM templates.

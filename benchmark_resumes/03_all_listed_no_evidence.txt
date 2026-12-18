@@ -1,0 +1,14 @@
+Kiran Desai
+Email: kiran.desai@example.com
+Phone: +1 (555) 103-1003
+
+Education:
+B.Sc. in Information Technology (2020 - 2023)
+
+Technical Skills:
+Python, AWS, S3, AWS Lambda, API Gateway, DynamoDB, IAM, CloudWatch, AWS SAM
+
+Experience:
+IT Support Specialist (Jan 2024 - Jan 2026)
+- Resolved desktop hardware tickets, printer setups, and office software installations.
+- Maintained internal spreadsheet inventories and user onboarding checklists.

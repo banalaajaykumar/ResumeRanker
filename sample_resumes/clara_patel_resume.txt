@@ -1,0 +1,15 @@
+Clara Patel
+Email: clara.patel@example.com
+Phone: +1 (555) 456-7890
+Education: Bachelor of Computer Applications (BCA)
+
+Summary:
+Junior Frontend Developer with 1 year of experience building responsive web interfaces.
+
+Technical Skills:
+React, JavaScript, HTML, CSS, Tailwind CSS, Vite, Git
+
+Experience:
+Frontend Intern & Junior Developer (2024 - 2025)
+- Built dashboards using React, Vite, and Tailwind CSS.
+- Integrated REST API endpoints for user login and upload forms.

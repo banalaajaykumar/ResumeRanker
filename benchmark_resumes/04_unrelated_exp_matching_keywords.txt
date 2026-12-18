@@ -1,0 +1,15 @@
+Marcus Vance
+Email: marcus.vance@example.com
+Phone: +1 (555) 104-1004
+
+Education:
+B.A. in Business Administration (2015 - 2019)
+
+Technical Skills:
+Agile, Python, AWS, S3, DynamoDB, HTML, CSS, JavaScript
+
+Experience:
+Senior Technical Recruiter (Jan 2020 - Jan 2026)
+- Recruited software engineers specializing in Python, AWS, S3, AWS Lambda, and DynamoDB.
+- Drafted job descriptions referencing API Gateway, IAM, CloudWatch, and AWS SAM workflows.
+- Coordinated candidate pipelines and stakeholder interviews across engineering teams.

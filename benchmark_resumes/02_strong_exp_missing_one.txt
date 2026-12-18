@@ -1,0 +1,14 @@
+Elena Rostova
+Email: elena.rostova@example.com
+Phone: +1 (555) 102-1002
+
+Education:
+B.Tech in Computer Engineering (2016 - 2020)
+
+Technical Skills:
+Python, AWS, S3, AWS Lambda, API Gateway, DynamoDB, IAM, CloudWatch, Terraform
+
+Experience:
+Senior Cloud Platform Engineer (Jan 2021 - Dec 2026)
+- Architected multi-region Python microservices on AWS using API Gateway and AWS Lambda.
+- Managed private S3 buckets, DynamoDB tables, IAM policies, and CloudWatch dashboards.

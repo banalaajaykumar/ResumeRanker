@@ -1,0 +1,13 @@
+Tariq Hassan
+Email: tariq.hassan@example.com
+Phone: +1 (555) 107-1007
+
+Education:
+B.S. in Software Engineering (2018 - 2022)
+
+Summary:
+Backend developer with AWS S3 and IAM background. No experience with AWS Lambda, CloudWatch, or AWS SAM. Never used DynamoDB or API Gateway.
+
+Experience:
+Python Developer (Jan 2022 - Jan 2026)
+- Automated file backups to AWS S3 using Python scripts and scoped IAM roles.
